@@ -2,9 +2,9 @@
 
 <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/ABU-TAHER/main/Human-Governed%2C%20AI-Executed%2C%20GitHub-Verified!.jpeg" alt="Human-Governed, AI-Executed, GitHub-Verified" width="100%" />
 
-<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-CLIENTFLOW/main/Progressive%20Autonomous%20GitOps%20Scaling%20%E2%80%94%20Human-Governed%2C%20AI-Executed%2C%20GitHub-Verifi.jpeg" alt="Progressive Autonomous GitOps Scaling — Human-Governed, AI-Executed, GitHub-Verified" width="100%" />
+<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/main/Progressive%20Autonomous%20GitOps%20Scaling%20%E2%80%94%20Human-Governed%2C%20AI-Executed%2C%20GitHub-Verifi.jpeg" alt="Progressive Autonomous GitOps Scaling — Human-Governed, AI-Executed, GitHub-Verified" width="100%" />
 
-<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png" alt="TRTT Voyage Cosmic GitOps Crown — shared brand identity and six-hub operating network" width="100%" />
+<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png" alt="TRTT Voyage Cosmic GitOps Crown — shared brand identity and six-hub operating network" width="100%" />
 
 <h2>TRTT VOYAGE · COSMIC GITOPS CROWN</h2>
 <p><strong>ONE BRAND · SIX OPERATIONAL HUBS · TRUTH BEFORE HYPE</strong></p>
@@ -19,18 +19,18 @@ This repository is part of the TRTT Voyage Cosmic GitOps Crown. The six hubs sha
 
 | Hub | Canonical repository | Responsibility |
 |---|---|---|
-| Factory | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Factory |
-| CRM Product | [TRTT CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | CRM Product |
+| Factory | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) | Factory |
+| CRM Product | [TRTT CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM) | CRM Product |
 | Publishing | [TRTT Voyage Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Publishing |
 | Presentation | [TRTT Voyage Blogger Theme Design Center](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Presentation |
-| Discovery | [GitHub SEO Spider Web](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-) | Discovery |
+| Discovery | [GitHub SEO Spider Web](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY) | Discovery |
 | Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Governance |
 
 ## Public Spider Web Connection
 
 [Explore TRTT-CLIENTFLOW in the public TRTT Voyage Spider Web directory](https://trtt-voyage.github.io/TRTT-Voyage-Publishing-Website/spider-web.html).
 
-- **Registry identity:** `TRTT-VOYAGE/TRTT-CLIENTFLOW`
+- **Registry identity:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM`
 - **Spider Web role:** `crm_product` — CRM Product hub
 - **Directory relationship:** `public_portfolio_listing`
 - **Connection status:** public navigation and discovery link
@@ -42,7 +42,7 @@ The central directory provides a public discovery path to this repository. This 
 
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
-[Master Cosmic GitOps Crown artwork](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png)
+[Master Cosmic GitOps Crown artwork](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png)
 
 <div align="center">
 
@@ -156,7 +156,7 @@ Five coordinated visual identities for the TRTT Voyage operating hubs:
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png" alt="TRTT Voyage Cosmic GitOps Crown — six-hub portfolio identity" width="100%" />
+<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png" alt="TRTT Voyage Cosmic GitOps Crown — six-hub portfolio identity" width="100%" />
 
 **ONE BRAND · SIX OPERATIONAL HUBS · TRUTH BEFORE HYPE**
 
@@ -167,13 +167,13 @@ The six images below are the official visual identity assets used by the six hub
 <div align="center">
 <table>
 <tr>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/01-sovereign-ai-os.svg" alt="Factory — DR-DK SOVEREIGN AI OS README artwork" width="180"></a><br><sub>FACTORY · DR-DK SOVEREIGN AI OS</sub></td>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/02-clientflow.svg" alt="CRM Product — TRTT CLIENTFLOW README artwork" width="180"></a><br><sub>CRM PRODUCT · TRTT-CLIENTFLOW</sub></td>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/03-publishing.svg" alt="Publishing — TRTT Voyage Publishing README artwork" width="180"></a><br><sub>PUBLISHING · TRTT VOYAGE</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/assets/brand/hub-identities/01-sovereign-ai-os.svg" alt="Factory — DR-DK SOVEREIGN AI OS README artwork" width="180"></a><br><sub>FACTORY · DR-DK SOVEREIGN AI OS</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/assets/brand/hub-identities/02-clientflow.svg" alt="CRM Product — TRTT CLIENTFLOW README artwork" width="180"></a><br><sub>CRM PRODUCT · TRTT-CLIENTFLOW</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/assets/brand/hub-identities/03-publishing.svg" alt="Publishing — TRTT Voyage Publishing README artwork" width="180"></a><br><sub>PUBLISHING · TRTT VOYAGE</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/04-blogger-theme.svg" alt="Presentation — Blogger Theme Design Center README artwork" width="180"></a><br><sub>PRESENTATION · BLOGGER THEME</sub></td>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/05-github-seo-spider-web.svg" alt="Discovery — GitHub SEO Spider Web README artwork" width="180"></a><br><sub>DISCOVERY · SEO SPIDER WEB</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/assets/brand/hub-identities/04-blogger-theme.svg" alt="Presentation — Blogger Theme Design Center README artwork" width="180"></a><br><sub>PRESENTATION · BLOGGER THEME</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/assets/brand/hub-identities/05-github-seo-spider-web.svg" alt="Discovery — GitHub SEO Spider Web README artwork" width="180"></a><br><sub>DISCOVERY · SEO SPIDER WEB</sub></td>
 <td align="center"><a href="https://github.com/TRTT-VOYAGE/TheRules/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TheRules/main/assets/brand/trtt-voyage-the-rules-banner.svg" alt="Governance — TheRules README artwork" width="180"></a><br><sub>GOVERNANCE · THERULES</sub></td>
 </tr>
 </table>
@@ -183,11 +183,11 @@ The six images below are the official visual identity assets used by the six hub
 
 | Hub | Repository | Responsibility |
 |---|---|---|
-| Factory | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | GitOps orchestration, quality gates and PR preparation |
-| CRM Product | [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | Independent CRM product and customer workflows |
+| Factory | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) | GitOps orchestration, quality gates and PR preparation |
+| CRM Product | [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM) | Independent CRM product and customer workflows |
 | Publishing | [TRTT Voyage Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Editorial, content quality and publishing handoff |
 | Presentation | [Blogger Theme Design Center](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Blogger theme, design tokens and navigation |
-| Discovery | [GitHub SEO Spider Web](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-) | Public repository discovery and SEO map |
+| Discovery | [GitHub SEO Spider Web](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY) | Public repository discovery and SEO map |
 | Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Owner authority, security, licensing and change control |
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
@@ -195,7 +195,7 @@ The six images below are the official visual identity assets used by the six hub
 
 ## System Map Reference — CRM Product Boundary
 
-The layered TRTT Voyage architecture is documented in the [DR-DK SOVEREIGN AI OS System Map proposal, PR #596](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/596) (pending Owner review and merge). This repository records the ClientFlow-specific boundary:
+The layered TRTT Voyage architecture is documented in the [DR-DK SOVEREIGN AI OS System Map proposal, PR #596](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/596) (pending Owner review and merge). This repository records the ClientFlow-specific boundary:
 
 - **Hub role:** CRM Product.
 - **Product source of truth:** this repository owns ClientFlow's CRM, customer, lead, opportunity, follow-up, invoice and reporting product logic.
