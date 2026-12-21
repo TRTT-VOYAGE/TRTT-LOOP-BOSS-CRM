@@ -53,6 +53,13 @@ The central directory provides a public discovery path to this repository. This 
 
 # TRTT CLIENTFLOW — Diamond Command Experience
 
+> **Repo Name:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM`
+> **Job:** Independent static ClientFlow CRM product workspace; current customer and workflow records remain browser-local preview data.
+> **Connects To:** Public navigation to the TRTT Voyage Spider Web and TheRules; no runtime, shared-database, API or deployment dependency is verified.
+> **Input:** Owner-approved product requirements, user-entered browser-local records and validated local backup imports.
+> **Output:** CRM user interface, browser-local workflow state, filtered CSV exports and validated JSON backups.
+> **Rule:** [TheRules — Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md) · [ClientFlow product contract](#operational-contract--clientflow-product)
+
 **An independent TRTT-VOYAGE enterprise product.**
 
 TRTT-CLIENTFLOW is developed and released as a standalone product. It is not a skin, fork, module, deployment target, or runtime dependency of DR-DK-SAAS-NEW.
