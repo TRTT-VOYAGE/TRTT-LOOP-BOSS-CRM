@@ -1,0 +1,35 @@
+name: Spider Web Node Manifest Validation
+
+on:
+  pull_request:
+    paths:
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.rb"
+      - ".github/workflows/spider-web-node-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.rb"
+      - ".github/workflows/spider-web-node-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spider-web-node-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-node-manifest:
+    name: Validate Spider Web Node Manifest
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check Ruby runtime
+        run: ruby --version
+      - name: Validate manifest
+        run: ruby scripts/validate_spider_web_node.rb .github/TRTT-SPIDER-WEB-NODE.yml
