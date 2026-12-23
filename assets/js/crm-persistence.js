@@ -78,7 +78,7 @@
     const amountText = typeof rawAmount === "string" ? rawAmount.trim() : "";
     const amount = typeof rawAmount === "number"
       ? rawAmount
-      : /^(?:\\d+(?:\\.\\d*)?|\\.\\d+)$/.test(amountText) ? Number(amountText) : NaN;
+      : /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(amountText) ? Number(amountText) : NaN;
     const expectedCloseAt = clean(value.expectedCloseAt, 64, true);
     if (!id || !customerId || !title || !stage || !currency || !Number.isFinite(amount) || amount < 0 || amount > 1000000000000) return null;
     if (!customerIds.has(customerId) || (expectedCloseAt && !Number.isFinite(Date.parse(expectedCloseAt)))) return null;
