@@ -1,0 +1,52 @@
+name: Spider Web Node Manifest Validation
+
+on:
+  pull_request:
+    paths:
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.rb"
+      - "tests/fixtures/spider-web-node-valid.yml"
+      - "tests/fixtures/spider-web-node-invalid.yml"
+      - ".github/workflows/spider-web-node-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.rb"
+      - "tests/fixtures/spider-web-node-valid.yml"
+      - "tests/fixtures/spider-web-node-invalid.yml"
+      - ".github/workflows/spider-web-node-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spider-web-node-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-node-manifest:
+    name: Validate Spider Web Node Manifest
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check Ruby runtime
+        run: ruby --version
+      - name: Validate known-good fixture
+        run: ruby scripts/validate_spider_web_node.rb tests/fixtures/spider-web-node-valid.yml
+      - name: Confirm invalid fixture is rejected
+        run: |
+          if ruby scripts/validate_spider_web_node.rb tests/fixtures/spider-web-node-invalid.yml; then
+            echo "::error::Invalid fixture unexpectedly passed validation"
+            exit 1
+          fi
+      - name: Validate repository node manifest when present
+        run: |
+          if [ -f .github/TRTT-SPIDER-WEB-NODE.yml ]; then
+            ruby scripts/validate_spider_web_node.rb .github/TRTT-SPIDER-WEB-NODE.yml
+          else
+            echo "::notice::Repository node manifest is not on the base branch yet; fixture tests passed."
+          fi
