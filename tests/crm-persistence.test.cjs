@@ -101,6 +101,18 @@ test("accepts valid customer-linked opportunities in schema v2", () => {
   assert.equal(normalized.opportunities[0].amount, 1250);
 });
 
+test("accepts decimal-string opportunity amounts and rejects empty or non-numeric values", () => {
+  const valid = snapshot(); valid.schemaVersion = 2;
+  valid.opportunities = [{id:"CF-O-DECIMAL",customerId:"CF-1",title:"Decimal import",stage:"Proposal",currency:"EUR",amount:"1250.50"}];
+  assert.equal(persistence.normalizeSnapshot(valid).opportunities[0].amount, 1250.5);
+
+  for (const amount of [null, "", "   ", true, "0x10", "1e3"]) {
+    const invalid = snapshot(); invalid.schemaVersion = 2;
+    invalid.opportunities = [{id:"CF-O-INVALID",customerId:"CF-1",title:"Invalid import",stage:"Proposal",currency:"EUR",amount}];
+    assert.equal(persistence.normalizeSnapshot(invalid), null, `expected invalid amount ${String(amount)} to be rejected`);
+  }
+});
+
 test("rejects orphaned, duplicate and invalid opportunities", () => {
   const orphan = snapshot(); orphan.schemaVersion = 2;
   orphan.opportunities = [{id:"CF-O-1",customerId:"CF-MISSING",title:"Deal",stage:"Discovery",currency:"BDT",amount:10}];

@@ -74,7 +74,12 @@
     const title = clean(value.title, 140), owner = clean(value.owner, 80, true) || "Unassigned";
     const stage = OPPORTUNITY_STAGES.has(value.stage) ? value.stage : null;
     const currency = CURRENCIES.has(value.currency) ? value.currency : null;
-    const amount = Number(value.amount), expectedCloseAt = clean(value.expectedCloseAt, 64, true);
+    const rawAmount = value.amount;
+    const amountText = typeof rawAmount === "string" ? rawAmount.trim() : "";
+    const amount = typeof rawAmount === "number"
+      ? rawAmount
+      : /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(amountText) ? Number(amountText) : NaN;
+    const expectedCloseAt = clean(value.expectedCloseAt, 64, true);
     if (!id || !customerId || !title || !stage || !currency || !Number.isFinite(amount) || amount < 0 || amount > 1000000000000) return null;
     if (!customerIds.has(customerId) || (expectedCloseAt && !Number.isFinite(Date.parse(expectedCloseAt)))) return null;
     return { id, customerId, title, owner, stage, currency, amount, expectedCloseAt };
