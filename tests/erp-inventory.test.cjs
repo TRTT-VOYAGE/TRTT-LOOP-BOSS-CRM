@@ -61,10 +61,10 @@ test("exports inventory balances and movement history as safe spreadsheet CSV", 
   const movement = inventory.recordMovement(product.state, { id: "MOV-1", productId: "SKU-1", type: "receipt", quantity: 2, date: "2026-12-24", note: '+SUM(1,2), "checked"' });
   assert.equal(movement.ok, true);
   const inventoryCsv = inventory.inventoryCsv(movement.state);
-  assert.ok(inventoryCsv.startsWith("\\uFEFF"));
+  assert.ok(inventoryCsv.startsWith("\uFEFF"));
   assert.ok(inventoryCsv.includes('"\'=HYPERLINK(""https://example.test"")"'));
   assert.ok(inventoryCsv.includes('"3.001"'));
-  assert.ok(inventoryCsv.endsWith("\\r\\n"));
+  assert.ok(inventoryCsv.endsWith("\r\n"));
   const movementCsv = inventory.movementCsv(movement.state);
   assert.ok(movementCsv.includes('"receipt"'));
   assert.ok(movementCsv.includes('"\'+SUM(1,2), ""checked"""'));
