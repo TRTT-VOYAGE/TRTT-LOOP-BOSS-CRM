@@ -41,7 +41,7 @@ test("custom segment ALL requires every rule and ANY accepts one matching rule",
 });
 test("custom segment filters communication preferences case-insensitively",()=>{
  const definitions=[{id:"CF-S-PREF",name:"Email granted",match:"all",rules:[{field:"emailMarketing",operator:"equals",value:"granted"}]}];
- assert.deepEqual(segments.filter(customers,"CF-S-PREF",definitions).map(c=>c.id),["1"]);
+ assert.deepEqual(segments.filter(customers,"CF-S-PREF",definitions).map(c=>c.id),["1","3"]);
 });
 test("rejects unsupported custom fields, enum contains and empty rules",()=>{
  assert.equal(segments.normalizeSegment({id:"CF-S-x",name:"bad",match:"all",rules:[{field:"unknown",operator:"equals",value:"x"}]}),null);

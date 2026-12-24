@@ -40,7 +40,7 @@
   window.CLIENTFLOW_CRM_FILTER = function(records, searchTerm, statusFilter) {
     const q=String(searchTerm||"").trim().toLowerCase();
     const state=String(statusFilter||"All");
-    return records.filter(c=>(state==="All"||c.status===state)&&[c.name,c.contact,c.email,c.id,c.owner].some(v=>String(v).toLowerCase().includes(q)));
+    return records.filter(c=>(state==="All"||c.status===state)&&[c.name,c.contact,c.email,c.id,c.owner,c.status,c.type].some(v=>String(v).toLowerCase().includes(q)));
   };
   const byId = id => document.getElementById(id);
   const el = (tag, cls, value) => {const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node;};
