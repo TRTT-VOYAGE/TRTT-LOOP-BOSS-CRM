@@ -6,7 +6,9 @@
   const today = () => { const date = new Date(); return [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-"); };
   const makeId = prefix => prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
   const number = value => new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 }).format(value);
-  const loaded = api.load(window.localStorage);
+  let loaded;
+  try { loaded = api.load(window.localStorage); }
+  catch { loaded = { ok: false, state: api.emptyState() }; }
   let state = loaded.state, storageReady = loaded.ok;
   let message = loaded.ok ? "" : "Saved local inventory could not be read. Editing is disabled to protect existing browser data.";
   function persist(next) {
@@ -28,8 +30,8 @@
     intro.append(el("p","eyebrow","TRTT CLIENTFLOW · OPERATIONS"),el("h1","","Enterprise ERP"),el("p","erp-subtitle","Start with a traceable inventory ledger. Stock balances are derived from recorded movements."));
     heading.append(intro,el("span","erp-preview-pill","LOCAL PREVIEW")); shell.append(heading);
     const notice=el("p","erp-local-note"); notice.append(el("strong","","Browser-local preview only. "),document.createTextNode("No shared database, server sync, accounting, purchasing, barcode, warehouse or tax integration is connected. Do not enter real customer or business records.")); shell.append(notice);
-    const products=api.summarize(state), units=products.reduce((sum,item)=>sum+item.onHand,0), summary=el("section","erp-summary");
-    [[String(products.length),"Products"],[String(state.movements.length),"Movements"],[number(units),"Total units (mixed units)"]].forEach(([value,label])=>{const card=el("article","erp-stat");card.append(el("strong","",value),el("span","",label));summary.append(card);});
+    const products=api.summarize(state), stocked=products.filter(item=>item.onHand>0).length, summary=el("section","erp-summary");
+    [[String(products.length),"Products"],[String(state.movements.length),"Movements"],[String(stocked),"Products with stock"]].forEach(([value,label])=>{const card=el("article","erp-stat");card.append(el("strong","",value),el("span","",label));summary.append(card);});
     shell.append(summary);
     const forms=el("div","erp-forms"), productPanel=el("section","erp-panel"); productPanel.append(el("h2","","Add a product"));
     const productForm=el("form","erp-form");
