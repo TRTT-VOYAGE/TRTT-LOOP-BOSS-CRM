@@ -49,7 +49,8 @@
     const remove=element("button","invoice-remove","Remove");
     remove.type="button";remove.setAttribute("aria-label","Remove invoice line "+(index+1));
     remove.addEventListener("click",()=>{row.remove();update()});
-    row.append(description,quantity,price,remove);
+    const total=element("output","invoice-line-total","—");total.setAttribute("aria-label","Line total");
+    row.append(description,quantity,price,total,remove);
     row.querySelectorAll("input").forEach(input=>input.addEventListener("input",update));
     return row;
   }
@@ -98,6 +99,7 @@
     const output=host.querySelector(".invoice-summary");
     const error=host.querySelector(".invoice-validation");
     const print=host.querySelector('[data-action="print"]');
+    host.querySelectorAll(".invoice-line-row").forEach((row,index)=>{const output=row.querySelector(".invoice-line-total");if(output)output.textContent=result.ok?money(result.invoice.items[index].lineTotal,result.invoice.currency):"—"});
     error.textContent=result.ok?"":errorMessage(result.errors);
     print.disabled=!result.ok;
     output.replaceChildren();
