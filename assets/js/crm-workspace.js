@@ -152,7 +152,7 @@
 
   function downloadBackup(){
     const persistence=window.CLIENTFLOW_CRM_PERSISTENCE;
-    const content=persistence&&persistence.exportJSON({schemaVersion:persistence.VERSION,customers,tasks,opportunities,segments:customSegments,timeline:sampleTimeline,audit});
+    const content=persistence&&persistence.exportJSON({schemaVersion:persistence.VERSION,customers,tasks,opportunities,segments:customSegments,timeline:sampleTimeline,interactions,audit});
     if(!content){toast("A valid CRM backup could not be created.");return;}
     const blob=new Blob([content],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");
     link.href=url;link.download="trtt-clientflow-backup-"+new Date().toISOString().slice(0,10)+".json";link.hidden=true;
