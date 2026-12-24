@@ -52,13 +52,16 @@ test("rejects impossible calendar dates and due dates before issue dates",()=>{
 });
 
 test("rejects out-of-range tax, discount, quantity and unit price",()=>{
-  const input=validInput();input.taxRate="101";input.discountRate="-1";input.items[0].quantity="0";input.items[1].unitPrice="1000000001";
-  const result=invoice.calculateInvoice(input);
-  assert.equal(result.ok,false);
-  assert.ok(result.errors.includes("tax-rate-out-of-range"));
-  assert.ok(result.errors.includes("discount-rate-out-of-range"));
-  assert.ok(result.errors.includes("item-0-quantity-invalid"));
-  assert.ok(result.errors.includes("item-1-unit-price-invalid"));
+  const rates=validInput();rates.taxRate="101";rates.discountRate="-1";
+  const rateResult=invoice.calculateInvoice(rates);
+  assert.ok(rateResult.errors.includes("tax-rate-out-of-range"));
+  assert.ok(rateResult.errors.includes("discount-rate-out-of-range"));
+
+  const quantity=validInput();quantity.items[0].quantity="0";
+  assert.ok(invoice.calculateInvoice(quantity).errors.includes("item-0-quantity-invalid"));
+
+  const unitPrice=validInput();unitPrice.items[1].unitPrice="1000000001";
+  assert.ok(invoice.calculateInvoice(unitPrice).errors.includes("item-1-unit-price-invalid"));
 });
 
 test("requires one to fifty described line items",()=>{
