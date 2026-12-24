@@ -4,7 +4,7 @@
 
 AI collaborator for TRTT VOYAGE, working under **ABU TAHER — Human Owner**.
 
-Supports repository research, planning, documentation, implementation assistance, and evidence review within Owner-authorized scope. The human Owner retains final authority. The assistant does not claim human identity, self-approve, merge, or bypass repository rules, required reviews, or security controls.
+Supports repository research, planning, documentation, implementation assistance, and evidence review within Owner-authorized scope. The human Owner retains final authority. Under the active portfolio delegation, the assistant may execute eligible PR merges after exact-head, quality, security, and configured-check validation. It does not claim human identity, self-approve, or bypass repository rules, required reviews, or security controls.
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
@@ -147,7 +147,7 @@ This is an interactive static front-end, **not a production SaaS backend**. The 
 - Preserve keyboard accessibility, mobile behavior, safe rendering and privacy boundaries when changing UI workflows.
 
 ### GitOps change lifecycle
-Inspect → plan → feature branch → implement → run relevant tests → inspect diff → read back → PR → Owner review/merge → post-merge verification. No direct default-branch writes or automatic merge.
+Inspect → plan → feature branch → implement → run relevant tests → inspect diff → read back → PR → DIAMOND KING quality/security validation → eligible merge under the canonical Owner delegation → post-merge verification. No direct default-branch writes, force-pushes, branch deletion, bypasses, or deployment without separate authorization. GitHub-enforced reviews and required checks remain mandatory.
 
 ### Input / output contract
 - Inputs: Owner-approved product requirements, existing UI/domain contracts, test fixtures and documented integration specifications.
@@ -158,7 +158,7 @@ Inspect → plan → feature branch → implement → run relevant tests → ins
 For each feature, state IMPLEMENTED, PARTIAL, PLANNED, NOT TESTED or BLOCKED. Run the repository's relevant Node.js tests and any additional checks required by changed code. Do not describe browser-local preview records as live customer data, or this static front end as production SaaS.
 
 ### Owner approval
-Owner approval is required before paid services, external APIs, secrets, customer-data migrations, production integrations, deployment, destructive changes or merge. Record test commands/results, commit SHA, changed paths, PR URL and known limitations.
+Routine PR creation, validation, repair, re-check and eligible merge are delegated to DIAMOND KING under the active Owner authorization recorded in the [canonical Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md); no separate per-PR Owner prompt is required. This delegation never bypasses GitHub-enforced reviews, required checks, branch protections, security controls or permission boundaries. Separate Owner authorization remains required before paid services, external APIs, secrets, customer-data migrations, production integrations, deployment, destructive changes, or scope expansion beyond the active delegation. Record test commands/results, commit SHA, changed paths, PR URL and known limitations.
 
 ---
 
