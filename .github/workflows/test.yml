@@ -1,4 +1,4 @@
-name: ClientFlow CRM Persistence Tests
+name: ClientFlow CRM Test Suite
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  persistence-tests:
+  crm-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -19,5 +19,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run CRM persistence tests
-        run: node --test tests/crm-persistence.test.cjs
+      - name: Run all zero-dependency Node.js tests
+        run: node --test tests/*.test.cjs
