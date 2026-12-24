@@ -18,6 +18,12 @@
     state = next; message = "Saved in this browser only."; return true;
   }
   function downloadCsv(filename, content) {
+    if (typeof content !== "string") {
+      message = "Inventory data could not be validated for CSV export.";
+      const status = host()?.querySelector(".erp-status");
+      if (status) status.textContent = message;
+      return;
+    }
     if (typeof Blob === "undefined" || !window.URL || typeof window.URL.createObjectURL !== "function") {
       message = "CSV download is not supported in this browser.";
       const status = host()?.querySelector(".erp-status");
