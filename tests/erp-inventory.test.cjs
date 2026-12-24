@@ -1,0 +1,64 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const inventory = require("../assets/js/erp-inventory.js");
+function productState() {
+  const result = inventory.addProduct(inventory.emptyState(), { id: "SKU-1", sku: "WIDGET-1", name: "Widget", unit: "pcs", openingQty: 10 });
+  assert.equal(result.ok, true);
+  return result.state;
+}
+test("creates an empty versioned inventory state", () => {
+  assert.deepEqual(inventory.emptyState(), { schemaVersion: 1, products: [], movements: [] });
+});
+test("adds products with normalized unique SKUs and a non-negative opening balance", () => {
+  const result = inventory.addProduct(inventory.emptyState(), { id: "SKU-1", sku: " widget-1 ", name: " Widget ", unit: "pcs", openingQty: "2.125" });
+  assert.equal(result.ok, true); assert.equal(result.product.sku, "WIDGET-1"); assert.equal(result.product.name, "Widget");
+  assert.equal(inventory.stockFor(result.state, "SKU-1"), 2.125);
+});
+test("rejects duplicate SKUs, unsupported units and invalid opening quantities", () => {
+  const state = productState();
+  assert.ok(inventory.addProduct(state, { id: "SKU-2", sku: "widget-1", name: "Other", unit: "pcs", openingQty: 1 }).errors.includes("sku-duplicate"));
+  assert.ok(inventory.addProduct(state, { id: "SKU-2", sku: "WIDGET-2", name: "Other", unit: "ton", openingQty: 1 }).errors.includes("unit-invalid"));
+  assert.ok(inventory.addProduct(state, { id: "SKU-2", sku: "WIDGET-2", name: "Other", unit: "kg", openingQty: -1 }).errors.includes("opening-quantity-invalid"));
+});
+test("receipts increase the derived stock balance without editing the product", () => {
+  const state = productState(), result = inventory.recordMovement(state, { id: "MOV-1", productId: "SKU-1", type: "receipt", quantity: "3.5", date: "2026-12-24", note: "Delivery" });
+  assert.equal(result.ok, true); assert.equal(inventory.stockFor(result.state, "SKU-1"), 13.5);
+  assert.equal(state.movements.length, 0); assert.equal(result.state.movements.length, 1);
+});
+test("issues reduce stock and reject movements that would make stock negative", () => {
+  const state = productState(), receipt = inventory.recordMovement(state, { id: "MOV-1", productId: "SKU-1", type: "receipt", quantity: 2, date: "2026-12-24", note: "" });
+  const issue = inventory.recordMovement(receipt.state, { id: "MOV-2", productId: "SKU-1", type: "issue", quantity: 5, date: "2026-12-24", note: "Order" });
+  assert.equal(issue.ok, true); assert.equal(inventory.stockFor(issue.state, "SKU-1"), 7);
+  const rejected = inventory.recordMovement(issue.state, { id: "MOV-3", productId: "SKU-1", type: "issue", quantity: 8, date: "2026-12-24", note: "" });
+  assert.equal(rejected.ok, false); assert.ok(rejected.errors.includes("insufficient-stock")); assert.equal(issue.state.movements.length, 2);
+});
+test("rejects invalid quantities, dates, products and movement IDs", () => {
+  const state = productState();
+  for (const value of [0, -1, "NaN", "1.0001", ""]) {
+    const result = inventory.recordMovement(state, { id: "MOV-X", productId: "SKU-1", type: "receipt", quantity: value, date: "2026-12-24", note: "" });
+    assert.equal(result.ok, false); assert.ok(result.errors.includes("quantity-invalid"));
+  }
+  assert.ok(inventory.recordMovement(state, { id: "MOV-X", productId: "MISSING", type: "receipt", quantity: 1, date: "2026-12-24", note: "" }).errors.includes("product-not-found"));
+  assert.ok(inventory.recordMovement(state, { id: "MOV-X", productId: "SKU-1", type: "receipt", quantity: 1, date: "2026-02-31", note: "" }).errors.includes("date-invalid"));
+});
+test("normalization rejects orphaned, duplicate and negative-balance movement histories", () => {
+  const state = productState();
+  assert.equal(inventory.normalizeState({ ...state, movements: [{ id: "MOV-1", productId: "SKU-1", type: "issue", quantity: 11, date: "2026-12-24", note: "" }] }), null);
+  assert.equal(inventory.normalizeState({ ...state, movements: [{ id: "MOV-1", productId: "MISSING", type: "receipt", quantity: 1, date: "2026-12-24", note: "" }] }), null);
+  const movement = { id: "MOV-1", productId: "SKU-1", type: "receipt", quantity: 1, date: "2026-12-24", note: "" };
+  assert.equal(inventory.normalizeState({ ...state, movements: [movement, { ...movement }] }), null);
+});
+test("summarizes balances from immutable movement entries", () => {
+  const state = productState(), receipt = inventory.recordMovement(state, { id: "MOV-1", productId: "SKU-1", type: "receipt", quantity: 4, date: "2026-12-24", note: "" });
+  const issue = inventory.recordMovement(receipt.state, { id: "MOV-2", productId: "SKU-1", type: "issue", quantity: 1.5, date: "2026-12-24", note: "" });
+  assert.equal(inventory.summarize(issue.state)[0].onHand, 12.5); assert.equal(issue.state.movements.length, 2);
+});
+test("loads and saves only a validated versioned local snapshot", () => {
+  const values = new Map(), storage = { getItem: key => values.has(key) ? values.get(key) : null, setItem: (key, value) => values.set(key, String(value)) };
+  const state = productState(); assert.equal(inventory.save(state, storage).ok, true);
+  const loaded = inventory.load(storage); assert.equal(loaded.ok, true); assert.equal(loaded.state.products[0].sku, "WIDGET-1");
+});
+test("refuses to overwrite malformed local state or hide storage failures", () => {
+  assert.equal(inventory.load({ getItem: () => "{broken", setItem: () => {} }).ok, false);
+  assert.equal(inventory.save(productState(), { getItem: () => null, setItem: () => { throw new Error("quota"); } }).ok, false);
+});
