@@ -113,15 +113,20 @@
     const current = normalizeState(state);
     if (!current) return null;
     const products = new Map(current.products.map(item => [item.id, item]));
+    const balances = new Map(current.products.map(item => [item.id, item.openingQty]));
     const rows = current.movements.map(item => {
       const product = products.get(item.productId);
+      const balance = balances.get(item.productId) + (item.type === "receipt" ? item.quantity : -item.quantity);
+      const roundedBalance = Number(balance.toFixed(3));
+      balances.set(item.productId, roundedBalance);
       return {
         date: item.date, movement_id: item.id, sku: product.sku,
         product_name: product.name, movement: item.type,
-        quantity: item.quantity, unit: product.unit, note: item.note
+        opening_quantity: product.openingQty, quantity: item.quantity,
+        balance_after_movement: roundedBalance, unit: product.unit, note: item.note
       };
     });
-    return csvDocument(["date", "movement_id", "sku", "product_name", "movement", "quantity", "unit", "note"], rows);
+    return csvDocument(["date", "movement_id", "sku", "product_name", "movement", "opening_quantity", "quantity", "balance_after_movement", "unit", "note"], rows);
   }
   function load(storage) {
     try {

@@ -84,6 +84,10 @@ test("exports inventory balances and movement history as safe spreadsheet CSV", 
   assert.ok(inventoryCsv.endsWith("\r\n"));
   const movementCsv = inventory.movementCsv(movement.state);
   assert.ok(movementCsv.includes('"receipt"'));
+  assert.ok(movementCsv.includes('"opening_quantity"'));
+  assert.ok(movementCsv.includes('"balance_after_movement"'));
+  assert.ok(movementCsv.includes('"1.001"'));
+  assert.ok(movementCsv.includes('"3.001"'));
   assert.ok(movementCsv.includes('"\'+SUM(1,2), ""checked"""'));
   assert.equal(inventory.safeCsvCell(' =1+1'), '"\' =1+1"');
   assert.equal(inventory.inventoryCsv({ schemaVersion: 1, products: [{}], movements: [] }), null);
@@ -96,4 +100,18 @@ test("loads and saves only a validated versioned local snapshot", () => {
 test("refuses to overwrite malformed local state or hide storage failures", () => {
   assert.equal(inventory.load({ getItem: () => "{broken", setItem: () => {} }).ok, false);
   assert.equal(inventory.save(productState(), { getItem: () => null, setItem: () => { throw new Error("quota"); } }).ok, false);
+});
+
+test("exports a running balance after each movement in append order and isolates products", () => {
+  const first = inventory.addProduct(inventory.emptyState(), { id: "SKU-1", sku: "WIDGET-1", name: "Widget", unit: "pcs", openingQty: 10 });
+  const second = inventory.addProduct(first.state, { id: "SKU-2", sku: "WIDGET-2", name: "Gadget", unit: "pcs", openingQty: 4 });
+  const receipt = inventory.recordMovement(second.state, { id: "MOV-1", productId: "SKU-1", type: "receipt", quantity: 2, date: "2026-12-24", note: "" });
+  const issue = inventory.recordMovement(receipt.state, { id: "MOV-2", productId: "SKU-2", type: "issue", quantity: 1, date: "2026-12-24", note: "" });
+  const nextIssue = inventory.recordMovement(issue.state, { id: "MOV-3", productId: "SKU-1", type: "issue", quantity: 3, date: "2026-12-23", note: "Backdated entry, appended last" });
+  const rows = inventory.movementCsv(nextIssue.state).split("\r\n");
+  assert.ok(rows[0].includes('"opening_quantity"'));
+  assert.ok(rows[0].includes('"balance_after_movement"'));
+  assert.ok(rows[1].includes('"10"') && rows[1].includes('"2"') && rows[1].includes('"12"'));
+  assert.ok(rows[2].includes('"4"') && rows[2].includes('"1"') && rows[2].includes('"3"'));
+  assert.ok(rows[3].includes('"10"') && rows[3].includes('"3"') && rows[3].includes('"9"'));
 });
