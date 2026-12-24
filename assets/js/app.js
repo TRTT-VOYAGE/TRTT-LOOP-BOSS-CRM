@@ -12,16 +12,18 @@
     syncWorkspace(id);
     document.querySelectorAll(".nav-link,.nav-child").forEach(el=>{el.classList.toggle("active",el.dataset.route===id);if(el.dataset.route===id)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
     $("#page-crumb").textContent=route.label;
-    const crmView=$("#crm-workspace-view"),commandCenter=$("#command-center");
+    const crmView=$("#crm-workspace-view"),invoiceView=$("#invoice-workspace-view"),commandCenter=$("#command-center");
     if(id==="overview"&&window.ClientFlowDashboard)window.ClientFlowDashboard.render();
-    if(crmView){
-      const inCrm=id==="crm";
-      Array.from($("#page-content").children).forEach(child=>{child.hidden=inCrm?child!==crmView:child===crmView;});
-      if(inCrm&&window.ClientFlowCRM)window.ClientFlowCRM.render();
-      if(!inCrm&&commandCenter)commandCenter.hidden=false;
-    }
+    const inCrm=id==="crm",inInvoice=id==="invoice";
+    Array.from($("#page-content").children).forEach(child=>{
+      if(child===crmView)child.hidden=!inCrm;
+      else if(child===invoiceView)child.hidden=!inInvoice;
+      else if(child===commandCenter)child.hidden=inCrm||inInvoice;
+    });
+    if(inCrm&&window.ClientFlowCRM)window.ClientFlowCRM.render();
+    if(inInvoice&&window.ClientFlowInvoice)window.ClientFlowInvoice.render();
     if(window.ClientFlowDashboard)window.ClientFlowDashboard.recordActivity(route.label,"Opened "+route.label+" from the command navigation.");
-    if(id!=="overview"&&id!=="crm")notify(route.label+" workspace is not implemented yet.");
+    if(id!=="overview"&&id!=="crm"&&id!=="invoice")notify(route.label+" workspace is not implemented yet.");
     sidebar.classList.remove("open");scrim.classList.remove("show");scrim.setAttribute("aria-hidden","true");$("#mobile-menu").setAttribute("aria-expanded","false");
     $("#page-content").focus();
   }

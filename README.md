@@ -108,6 +108,17 @@ A premium, mobile-first business command experience with a distinctive TRTT desi
 - Keyboard navigation, focus-visible styling, mobile drawer handling and reduced-motion support.
 - Zero-dependency Node.js tests for navigation, CRM filtering, session utilities, interaction-note validation and dashboard summary calculations.
 
+## Smart Invoice — Local Preview
+
+The **Smart Invoice** workspace is now available as a browser-local draft calculator. It supports invoice/customer details, issue and due dates, BDT/EUR/USD, line items, quantity, unit price, tax, discount, calculated totals and print / Save as PDF.
+
+- Drafts remain in the current page session and are cleared on refresh.
+- No invoice is stored, uploaded, emailed, paid or synced.
+- Tax calculations are arithmetic previews only; verify statutory invoice numbering, VAT and accounting requirements before issuing a real invoice.
+- Authentication, durable invoice storage, payment collection, customer sync and production billing are not implemented or verified.
+
+See [T-25 — Smart Invoice Local Preview](docs/T25-SMART-INVOICE-LOCAL-PREVIEW.md).
+
 ## Run locally
 
 Open index.html in a modern browser. No build step, package installation, API key, or network service is required.

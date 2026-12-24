@@ -20,7 +20,7 @@ test('planned workspaces cannot be opened as if implemented', () => {
   assert.equal(workspaces.canOpen(workspaces.get('command')), true);
   assert.equal(workspaces.canOpen(workspaces.get('crm')), true);
   assert.equal(workspaces.canOpen(workspaces.get('erp')), false);
-  assert.equal(workspaces.canOpen(workspaces.get('invoice')), false);
+  assert.equal(workspaces.canOpen(workspaces.get('invoice')), true);
   assert.equal(workspaces.canOpen(null), false);
 });
 
