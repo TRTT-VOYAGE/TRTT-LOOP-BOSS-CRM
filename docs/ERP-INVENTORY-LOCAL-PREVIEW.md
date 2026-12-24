@@ -11,7 +11,7 @@
 - On-hand quantity derived from opening quantity plus receipts minus issues; products at or below a configured reorder threshold are flagged for replenishment.
 - Validation rejects invalid quantities, duplicate IDs/SKUs, orphan movements and issues that would make stock negative.
 - Browser-local, versioned storage with fail-closed handling for malformed saved state or unavailable storage.
-- Browser-local CSV downloads for current stock balances and the receipt/issue movement ledger, including reorder threshold/status, with spreadsheet-formula injection mitigation and quoted cell escaping.
+- Browser-local CSV downloads for current stock balances and the receipt/issue movement ledger, including reorder threshold/status, each product's opening quantity and a per-movement running balance in append order, with spreadsheet-formula injection mitigation and quoted cell escaping. Backdated entries remain in recorded ledger order; exports do not silently sort or rewrite history.
 - Responsive workspace integrated into the existing ClientFlow navigation.
 
 ## Explicit boundaries
