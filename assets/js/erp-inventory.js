@@ -34,10 +34,10 @@
     const productIds = new Set(), skus = new Set(), products = [];
     for (const item of value.products) {
       if (!item || typeof item !== "object" || typeof item.id !== "string" || !item.id || typeof item.sku !== "string" || !/^[A-Z0-9][A-Z0-9._-]{0,39}$/.test(item.sku) || typeof item.name !== "string" || !item.name.trim() || item.name.trim().length > 120 || !UNITS.includes(item.unit)) return null;
-      const openingQty = quantity(item.openingQty, true), sku = item.sku.trim().toUpperCase();
-      if (openingQty === null || productIds.has(item.id) || skus.has(sku)) return null;
+      const openingQty = quantity(item.openingQty, true), reorderPoint = quantity(item.reorderPoint ?? 0, true), sku = item.sku.trim().toUpperCase();
+      if (openingQty === null || reorderPoint === null || productIds.has(item.id) || skus.has(sku)) return null;
       productIds.add(item.id); skus.add(sku);
-      products.push({ id: item.id, sku, name: item.name.trim(), unit: item.unit, openingQty });
+      products.push({ id: item.id, sku, name: item.name.trim(), unit: item.unit, openingQty, reorderPoint });
     }
     const movementIds = new Set(), movements = [], balances = new Map(products.map(item => [item.id, item.openingQty]));
     for (const item of value.movements) {
@@ -55,14 +55,15 @@
   function addProduct(state, input) {
     const current = normalizeState(state);
     if (!current || !input || typeof input !== "object") return { ok: false, errors: ["state-invalid"] };
-    const sku = String(input.sku || "").trim().toUpperCase(), name = String(input.name || "").trim(), unit = String(input.unit || ""), openingQty = quantity(input.openingQty, true), errors = [];
+    const sku = String(input.sku || "").trim().toUpperCase(), name = String(input.name || "").trim(), unit = String(input.unit || ""), openingQty = quantity(input.openingQty, true), reorderPoint = quantity(input.reorderPoint ?? 0, true), errors = [];
     if (!/^[A-Z0-9][A-Z0-9._-]{0,39}$/.test(sku)) errors.push("sku-invalid");
     if (current.products.some(item => item.sku === sku)) errors.push("sku-duplicate");
     if (!name || name.length > 120) errors.push("name-invalid");
     if (!UNITS.includes(unit)) errors.push("unit-invalid");
     if (openingQty === null) errors.push("opening-quantity-invalid");
+    if (reorderPoint === null) errors.push("reorder-point-invalid");
     if (errors.length) return { ok: false, errors };
-    const product = { id: String(input.id || ""), sku, name, unit, openingQty };
+    const product = { id: String(input.id || ""), sku, name, unit, openingQty, reorderPoint };
     if (!product.id || current.products.some(item => item.id === product.id)) return { ok: false, errors: ["product-id-invalid"] };
     return { ok: true, state: { ...current, products: [...current.products, product] }, product };
   }
@@ -83,7 +84,10 @@
   }
   function summarize(state) {
     const current = normalizeState(state);
-    return current ? current.products.map(product => ({ ...product, onHand: stockFor(current, product.id) })) : [];
+    return current ? current.products.map(product => {
+      const onHand = stockFor(current, product.id);
+      return { ...product, onHand, belowReorder: product.reorderPoint > 0 && onHand <= product.reorderPoint };
+    }) : [];
   }
   function safeCsvCell(value) {
     let text = String(value ?? "");
@@ -100,9 +104,10 @@
     if (!current) return null;
     const rows = summarize(current).map(item => ({
       sku: item.sku, product_name: item.name, unit: item.unit,
-      opening_quantity: item.openingQty, on_hand_quantity: item.onHand
+      opening_quantity: item.openingQty, reorder_point: item.reorderPoint,
+      on_hand_quantity: item.onHand, stock_status: item.reorderPoint > 0 ? (item.belowReorder ? "reorder" : "healthy") : "not_monitored"
     }));
-    return csvDocument(["sku", "product_name", "unit", "opening_quantity", "on_hand_quantity"], rows);
+    return csvDocument(["sku", "product_name", "unit", "opening_quantity", "reorder_point", "on_hand_quantity", "stock_status"], rows);
   }
   function movementCsv(state) {
     const current = normalizeState(state);
