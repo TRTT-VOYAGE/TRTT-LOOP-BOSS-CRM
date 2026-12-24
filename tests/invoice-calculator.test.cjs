@@ -73,7 +73,7 @@ test("requires one to fifty described line items",()=>{
 test("rejects unsafe totals and non-object input",()=>{
   assert.equal(invoice.calculateInvoice(null).ok,false);
   const input=validInput();input.items=[{description:"Large",quantity:1000000,unitPrice:1000000000}];
-  assert.ok(invoice.calculateInvoice(input).errors.includes("invoice-total-out-of-range"));
+  assert.ok(invoice.calculateInvoice(input).errors.includes("item-0-total-out-of-range"));
 });
 
 test("does not mutate the caller's invoice draft",()=>{
