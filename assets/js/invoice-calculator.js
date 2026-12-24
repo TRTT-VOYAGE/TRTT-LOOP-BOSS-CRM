@@ -16,7 +16,7 @@
     if(typeof value!=="string"||!value.trim())return NaN;
     return Number(value);
   };
-  const clean=(value,max)=>typeof value==="string"?value.trim().slice(0,max):"";
+  const clean=(value,max)=>{if(typeof value!=="string")return "";const text=value.trim();return text.length<=max?text:""};
   const validDate=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+"T00:00:00Z"));
   function calculateInvoice(input){
     if(!input||typeof input!=="object"||Array.isArray(input))return {ok:false,errors:["invalid-invoice"]};
@@ -31,6 +31,7 @@
     const discountRate=finiteNumber(input.discountRate);
     if(!invoiceNumber)errors.push("invoice-number-required");
     if(!customerName)errors.push("customer-name-required");
+    if(customerEmail&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail))errors.push("customer-email-invalid");
     if(!validDate(issueDate))errors.push("issue-date-invalid");
     if(!validDate(dueDate))errors.push("due-date-invalid");
     if(validDate(issueDate)&&validDate(dueDate)&&dueDate<issueDate)errors.push("due-date-before-issue-date");
