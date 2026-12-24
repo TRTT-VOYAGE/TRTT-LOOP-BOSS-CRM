@@ -126,7 +126,7 @@
     const pill=element("span","invoice-preview-pill","LOCAL PREVIEW");
     heading.append(copy,pill);
     const notice=element("div","invoice-local-note");
-    notice.append(element("strong","","Private browser preview. "),document.createTextNode("No invoice is uploaded, emailed, saved or paid. Refreshing this page clears the draft. Confirm tax and legal requirements before issuing invoices."));
+    notice.append(element("strong","","Browser-only draft. "),document.createTextNode("This app does not persist, upload, email or pay invoices. You may manually save a PDF from the print dialog. Refreshing this page clears the draft. Confirm tax and legal requirements before issuing invoices."));
     const form=element("form","invoice-form");
     form.noValidate=true;
     const meta=element("section","invoice-panel");
@@ -161,7 +161,8 @@
     const print=element("button","invoice-primary","Print / Save PDF");print.type="button";print.dataset.action="print";print.disabled=true;
     actions.append(print);
     form.append(meta,lines,totals,validation,actions);
-    shell.append(heading,notice,form);
+    const printDraft=element("div","invoice-print-draft","DRAFT PREVIEW — NOT AN ISSUED TAX INVOICE");
+    shell.append(heading,notice,printDraft,form);
     host.append(shell);
     form.addEventListener("input",update);
     form.addEventListener("change",update);

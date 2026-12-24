@@ -2,7 +2,7 @@
 .invoice-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:clamp(22px,4vw,36px);border:1px solid #303a60;border-radius:20px;background:radial-gradient(ellipse at 92% 8%,#e98baf20,transparent 42%),linear-gradient(135deg,#171d39,#11152d 72%,#0b0e1c)}
 .invoice-heading h1{margin:4px 0 8px;font-size:clamp(30px,4vw,44px);letter-spacing:-.05em}
 .invoice-subtitle{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
-.invoice-preview-pill{flex:none;padding:7px 10px;border:1px solid #e98baf55;border-radius:99px;background:#e98baf12;color:#f1b1c6;font-size:9px;font-weight:800;letter-spacing:.12em}
+.invoice-print-draft{display:none}.invoice-preview-pill{flex:none;padding:7px 10px;border:1px solid #e98baf55;border-radius:99px;background:#e98baf12;color:#f1b1c6;font-size:9px;font-weight:800;letter-spacing:.12em}
 .invoice-local-note{padding:13px 16px;border:1px solid #d6a54245;border-radius:12px;background:#d6a5420c;color:#c5cbe0;font-size:11px;line-height:1.6}
 .invoice-local-note strong{color:#f0cc7a}
 .invoice-form{display:grid;gap:16px}
@@ -46,4 +46,5 @@
   .invoice-fields{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   .invoice-line-row{grid-template-columns:minmax(0,2fr) minmax(60px,.55fr) minmax(90px,.8fr) minmax(75px,.7fr)!important}
   .invoice-grand-total strong{color:#111!important}
+  .invoice-print-draft{display:block!important;padding:9px 12px;border:2px solid #9b1c31!important;color:#9b1c31!important;text-align:center;font-size:13px;font-weight:900;letter-spacing:.08em}
 }

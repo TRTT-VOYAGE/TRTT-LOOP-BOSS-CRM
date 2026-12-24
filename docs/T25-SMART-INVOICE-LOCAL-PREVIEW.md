@@ -18,7 +18,8 @@ Turn the existing planned Smart Invoice destination into a bounded, usable brows
 ## Data and safety boundary
 
 - Draft values exist only in the current page session.
-- No invoice is saved to local storage, uploaded, emailed, published, paid or synced.
+- No invoice is persisted in app storage, uploaded, emailed, published, paid or synced; the user may manually save a PDF locally from the print dialog.
+- Printed output carries a prominent `DRAFT PREVIEW — NOT AN ISSUED TAX INVOICE` notice.
 - No customer record is read from or written to CRM storage.
 - Tax rates are user-entered arithmetic inputs, not tax advice or jurisdiction-specific compliance rules.
 - The printed document is a draft preview; legal invoice numbering, VAT treatment, retention, accounting and statutory requirements need Owner/accountant verification before business issuance.
