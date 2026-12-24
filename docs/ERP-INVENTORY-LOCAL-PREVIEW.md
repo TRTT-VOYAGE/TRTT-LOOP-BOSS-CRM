@@ -6,12 +6,12 @@
 
 ## Scope delivered
 
-- Product records with unique normalized SKU, name, unit and opening quantity.
+- Product records with unique normalized SKU, name, unit, opening quantity and an optional reorder threshold (zero disables monitoring).
 - Stock receipt and issue movements with date, quantity and optional note.
-- On-hand quantity derived from opening quantity plus receipts minus issues.
+- On-hand quantity derived from opening quantity plus receipts minus issues; products at or below a configured reorder threshold are flagged for replenishment.
 - Validation rejects invalid quantities, duplicate IDs/SKUs, orphan movements and issues that would make stock negative.
 - Browser-local, versioned storage with fail-closed handling for malformed saved state or unavailable storage.
-- Browser-local CSV downloads for current stock balances and the receipt/issue movement ledger, with spreadsheet-formula injection mitigation and quoted cell escaping.
+- Browser-local CSV downloads for current stock balances and the receipt/issue movement ledger, including reorder threshold/status, with spreadsheet-formula injection mitigation and quoted cell escaping.
 - Responsive workspace integrated into the existing ClientFlow navigation.
 
 ## Explicit boundaries
