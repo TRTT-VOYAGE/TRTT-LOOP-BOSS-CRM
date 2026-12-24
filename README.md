@@ -113,7 +113,8 @@ A premium, mobile-first business command experience with a distinctive TRTT desi
 The **Smart Invoice** workspace is now available as a browser-local draft calculator. It supports invoice/customer details, issue and due dates, BDT/EUR/USD, line items, quantity, unit price, tax, discount, calculated totals and print / Save as PDF.
 
 - Drafts remain in the current page session and are cleared on refresh.
-- No invoice is stored, uploaded, emailed, paid or synced.
+- The app does not persist, upload, email, pay or sync invoices; the user may manually save a PDF from the print dialog.
+- Printed output is prominently marked `DRAFT PREVIEW — NOT AN ISSUED TAX INVOICE`.
 - Tax calculations are arithmetic previews only; verify statutory invoice numbering, VAT and accounting requirements before issuing a real invoice.
 - Authentication, durable invoice storage, payment collection, customer sync and production billing are not implemented or verified.
 
