@@ -194,3 +194,13 @@ test("rejects orphaned, duplicate and unsupported interaction events", () => {
  const base=snapshot();base.schemaVersion=4;base.opportunities=[];base.segments=[];const event={id:"CF-INT-1",customerId:"CF-1",type:"Email",summary:"Sent proposal",occurredAt:"2026-12-13T10:00:00.000Z"};
  base.interactions=[{...event,customerId:"CF-MISSING"}];assert.equal(persistence.normalizeSnapshot(base),null);base.interactions=[event,{...event}];assert.equal(persistence.normalizeSnapshot(base),null);base.interactions=[{...event,type:"SMS"}];assert.equal(persistence.normalizeSnapshot(base),null);
 });
+
+
+test("workspace backup export includes customer interaction history", () => {
+  const source = fs.readFileSync("assets/js/crm-workspace.js", "utf8");
+  const start = source.indexOf("function downloadBackup()");
+  const end = source.indexOf("async function importBackup", start);
+  assert.ok(start >= 0 && end > start, "backup export function must remain identifiable");
+  const exportFunction = source.slice(start, end);
+  assert.match(exportFunction, /exportJSON\(\{[\s\S]*?\binteractions\s*,/);
+});
