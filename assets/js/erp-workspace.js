@@ -17,6 +17,28 @@
     if (!result.ok) { message = "Could not save this change to browser storage. The previous inventory remains active."; return false; }
     state = next; message = "Saved in this browser only."; return true;
   }
+  function downloadCsv(filename, content) {
+    if (typeof content !== "string") {
+      message = "Inventory data could not be validated for CSV export.";
+      const status = host()?.querySelector(".erp-status");
+      if (status) status.textContent = message;
+      return;
+    }
+    if (typeof Blob === "undefined" || !window.URL || typeof window.URL.createObjectURL !== "function") {
+      message = "CSV download is not supported in this browser.";
+      const status = host()?.querySelector(".erp-status");
+      if (status) status.textContent = message;
+      return;
+    }
+    const url = window.URL.createObjectURL(new Blob([content], { type: "text/csv;charset=utf-8" }));
+    const anchor = document.createElement("a");
+    anchor.href = url; anchor.download = filename; anchor.hidden = true;
+    document.body.append(anchor); anchor.click(); anchor.remove();
+    window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+    message = "CSV export downloaded by this browser only.";
+    const status = host()?.querySelector(".erp-status");
+    if (status) status.textContent = message;
+  }
   function field(label, name, type, options) {
     const wrapper = el("label","erp-field"); wrapper.append(el("span","",label));
     let input;
@@ -46,6 +68,13 @@
     const movementSubmit=el("button","erp-primary","Record movement");movementSubmit.type="submit";movementSubmit.disabled=!products.length;movementForm.append(movementSubmit);
     movementForm.addEventListener("submit",event=>{event.preventDefault();const form=event.currentTarget;const result=api.recordMovement(state,{id:makeId("MOV"),productId:form.elements.productId.value,type:form.elements.type.value,date:form.elements.date.value,quantity:form.elements.quantity.value,note:form.elements.note.value});if(!result.ok){message=result.errors.includes("insufficient-stock")?"Stock issue rejected: available quantity would become negative.":"Check the selected product, date, movement type and positive quantity.";render();return;}persist(result.state);render();});
     movementPanel.append(movementForm);forms.append(productPanel,movementPanel);shell.append(forms);
+    const exportPanel=el("section","erp-panel");exportPanel.append(el("h2","","Export inventory data"));
+    const exportActions=el("div","erp-export-actions");
+    const inventoryExport=el("button","erp-primary","Download inventory CSV");inventoryExport.type="button";
+    inventoryExport.addEventListener("click",()=>downloadCsv("clientflow-inventory.csv",api.inventoryCsv(state)));
+    const movementExport=el("button","erp-primary","Download movement ledger CSV");movementExport.type="button";
+    movementExport.addEventListener("click",()=>downloadCsv("clientflow-inventory-movements.csv",api.movementCsv(state)));
+    exportActions.append(inventoryExport,movementExport);exportPanel.append(exportActions);shell.append(exportPanel);
     const inventoryPanel=el("section","erp-panel");inventoryPanel.append(el("h2","","Inventory balances"));
     const table=el("table","erp-table"),head=el("thead",""),headerRow=el("tr","");["SKU","Product","Unit","Opening","On hand"].forEach(label=>headerRow.append(el("th","",label)));head.append(headerRow);
     const body=el("tbody","");products.forEach(item=>{const row=el("tr","");[item.sku,item.name,item.unit,number(item.openingQty),number(item.onHand)].forEach(value=>row.append(el("td","",value)));body.append(row);});table.append(head,body);
