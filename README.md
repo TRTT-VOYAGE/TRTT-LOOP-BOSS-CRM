@@ -105,7 +105,7 @@ A premium, mobile-first business command experience with a distinctive TRTT desi
 - Customer-linked Sales Pipeline with six validated stages, BDT/EUR/USD opportunity amounts, expected-close dates, and inclusion in the same versioned JSON backup/persistence contract (browser-local only).
 - CRM follow-up command queue with due-date-derived overdue state, owner/priority, workflow transitions and session-only task creation.
 - Customer-profile relationship history for Call, Email, Meeting and Note, saved in browser-local storage and included in validated JSON backups; newest-first display and safe text rendering. These notes are not server-synced or immutable audit evidence.
-- Enterprise ERP local preview with product/SKU records, opening balances, append-only stock receipt/issue movements, derived on-hand quantities, negative-stock prevention and validated versioned browser-local storage. This is not a production inventory or accounting system.
+- Enterprise ERP local preview with product/SKU records, opening balances, append-only stock receipt/issue movements, derived on-hand quantities, negative-stock prevention and validated versioned browser-local storage. This is not a production inventory or accounting system. Inventory balance and movement-ledger CSV downloads are available with spreadsheet-formula injection mitigation. This is not a production inventory or accounting system.
 - Keyboard navigation, focus-visible styling, mobile drawer handling and reduced-motion support.
 - Zero-dependency Node.js tests for navigation, CRM filtering, session utilities, interaction-note validation and dashboard summary calculations.
 
