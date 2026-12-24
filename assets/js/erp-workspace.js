@@ -78,7 +78,7 @@
     exportActions.append(inventoryExport,movementExport);exportPanel.append(exportActions);shell.append(exportPanel);
     const inventoryPanel=el("section","erp-panel");inventoryPanel.append(el("h2","","Inventory balances"));
     const table=el("table","erp-table"),head=el("thead",""),headerRow=el("tr","");["SKU","Product","Unit","Opening","Reorder at","On hand","Status"].forEach(label=>headerRow.append(el("th","",label)));head.append(headerRow);
-    const body=el("tbody","");products.forEach(item=>{const row=el("tr","");[item.sku,item.name,item.unit,number(item.openingQty),item.reorderPoint?number(item.reorderPoint):"—",number(item.onHand),item.reorderPoint>0?(item.belowReorder?"Reorder":"Healthy"):"Not monitored"].forEach(value=>row.append(el("td","",value)));body.append(row);});table.append(head,body);
+    const body=el("tbody","");products.forEach(item=>{const row=el("tr",item.belowReorder?"erp-low-stock":"");[item.sku,item.name,item.unit,number(item.openingQty),item.reorderPoint?number(item.reorderPoint):"—",number(item.onHand),item.reorderPoint>0?(item.belowReorder?"Reorder":"Healthy"):"Not monitored"].forEach(value=>row.append(el("td","",value)));body.append(row);});table.append(head,body);
     if(!products.length)inventoryPanel.append(el("p","erp-empty","No products yet. Add a product to establish its opening balance."));else inventoryPanel.append(table);shell.append(inventoryPanel);
     const ledgerPanel=el("section","erp-panel");ledgerPanel.append(el("h2","","Movement history"));
     const ledger=el("table","erp-table"),ledgerHead=el("thead",""),ledgerHeader=el("tr","");["Date","SKU","Movement","Quantity","Note"].forEach(label=>ledgerHeader.append(el("th","",label)));ledgerHead.append(ledgerHeader);
