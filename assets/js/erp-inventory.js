@@ -85,6 +85,39 @@
     const current = normalizeState(state);
     return current ? current.products.map(product => ({ ...product, onHand: stockFor(current, product.id) })) : [];
   }
+  function safeCsvCell(value) {
+    let text = String(value ?? "");
+    if (/^[\\u0000-\\u0020]*[=+\\-@]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+  function csvDocument(columns, rows) {
+    const header = columns.map(safeCsvCell).join(",");
+    const lines = rows.map(row => columns.map(key => safeCsvCell(row[key])).join(","));
+    return "\\uFEFF" + [header, ...lines].join("\\r\\n") + "\\r\\n";
+  }
+  function inventoryCsv(state) {
+    const current = normalizeState(state);
+    if (!current) return null;
+    const rows = summarize(current).map(item => ({
+      sku: item.sku, product_name: item.name, unit: item.unit,
+      opening_quantity: item.openingQty, on_hand_quantity: item.onHand
+    }));
+    return csvDocument(["sku", "product_name", "unit", "opening_quantity", "on_hand_quantity"], rows);
+  }
+  function movementCsv(state) {
+    const current = normalizeState(state);
+    if (!current) return null;
+    const products = new Map(current.products.map(item => [item.id, item]));
+    const rows = current.movements.map(item => {
+      const product = products.get(item.productId);
+      return {
+        date: item.date, movement_id: item.id, sku: product.sku,
+        product_name: product.name, movement: item.type,
+        quantity: item.quantity, unit: product.unit, note: item.note
+      };
+    });
+    return csvDocument(["date", "movement_id", "sku", "product_name", "movement", "quantity", "unit", "note"], rows);
+  }
   function load(storage) {
     try {
       const raw = storage.getItem(STORAGE_KEY);
@@ -99,5 +132,5 @@
     try { storage.setItem(STORAGE_KEY, JSON.stringify(normalized)); return { ok: true }; }
     catch { return { ok: false, reason: "storage-unavailable" }; }
   }
-  return Object.freeze({ STORAGE_KEY, UNITS, emptyState, normalizeState, addProduct, recordMovement, stockFor, summarize, load, save });
+  return Object.freeze({ STORAGE_KEY, UNITS, emptyState, normalizeState, addProduct, recordMovement, stockFor, summarize, safeCsvCell, inventoryCsv, movementCsv, load, save });
 });
