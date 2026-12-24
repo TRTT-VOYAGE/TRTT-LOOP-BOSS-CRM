@@ -52,7 +52,7 @@
     intro.append(el("p","eyebrow","TRTT CLIENTFLOW · OPERATIONS"),el("h1","","Enterprise ERP"),el("p","erp-subtitle","Start with a traceable inventory ledger. Stock balances are derived from recorded movements."));
     heading.append(intro,el("span","erp-preview-pill","LOCAL PREVIEW")); shell.append(heading);
     const notice=el("p","erp-local-note"); notice.append(el("strong","","Browser-local preview only. "),document.createTextNode("No shared database, server sync, accounting, purchasing, barcode, warehouse or tax integration is connected. Do not enter real customer or business records.")); shell.append(notice);
-    const products=api.summarize(state), stocked=products.filter(item=>item.onHand>0).length, summary=el("section","erp-summary");
+    const products=api.summarize(state), summary=el("section","erp-summary");
     [[String(products.length),"Products"],[String(state.movements.length),"Movements"],[String(products.filter(item=>item.belowReorder).length),"Below reorder point"]].forEach(([value,label])=>{const card=el("article","erp-stat");card.append(el("strong","",value),el("span","",label));summary.append(card);});
     shell.append(summary);
     const forms=el("div","erp-forms"), productPanel=el("section","erp-panel"); productPanel.append(el("h2","","Add a product"));
