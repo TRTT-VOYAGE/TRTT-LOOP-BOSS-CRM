@@ -8,7 +8,7 @@
   const workspaces=Object.freeze([
     Object.freeze({id:"command",label:"Diamond HQ",product:"TRTT CLIENTFLOW",route:"overview",status:"READY",description:"Command overview and priorities"}),
     Object.freeze({id:"crm",label:"ClientFlow CRM",product:"CUSTOMER RELATIONSHIPS",route:"crm",status:"PREVIEW",description:"Customer directory and relationship operations"}),
-    Object.freeze({id:"erp",label:"Enterprise ERP",product:"OPERATIONS",route:"erp",status:"PLANNED",description:"Resource and operational management"}),
+    Object.freeze({id:"erp",label:"Enterprise ERP",product:"OPERATIONS",route:"erp",status:"PREVIEW",description:"Local inventory movement ledger preview"}),
     Object.freeze({id:"invoice",label:"Smart Invoice",product:"BILLING",route:"invoice",status:"PREVIEW",description:"Local invoice calculations and printable drafts"})
   ]);
   const byId=id=>workspaces.find(item=>item.id===id)||null;

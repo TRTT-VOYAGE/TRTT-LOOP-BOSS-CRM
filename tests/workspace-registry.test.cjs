@@ -16,10 +16,10 @@ test('route lookup resolves the owning workspace', () => {
   assert.equal(workspaces.forRoute('unknown'), null);
 });
 
-test('planned workspaces cannot be opened as if implemented', () => {
+test('preview workspaces can be opened while planned status remains gated', () => {
   assert.equal(workspaces.canOpen(workspaces.get('command')), true);
   assert.equal(workspaces.canOpen(workspaces.get('crm')), true);
-  assert.equal(workspaces.canOpen(workspaces.get('erp')), false);
+  assert.equal(workspaces.canOpen(workspaces.get('erp')), true);
   assert.equal(workspaces.canOpen(workspaces.get('invoice')), true);
   assert.equal(workspaces.canOpen(null), false);
 });

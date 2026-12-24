@@ -105,6 +105,7 @@ A premium, mobile-first business command experience with a distinctive TRTT desi
 - Customer-linked Sales Pipeline with six validated stages, BDT/EUR/USD opportunity amounts, expected-close dates, and inclusion in the same versioned JSON backup/persistence contract (browser-local only).
 - CRM follow-up command queue with due-date-derived overdue state, owner/priority, workflow transitions and session-only task creation.
 - Customer-profile relationship history for Call, Email, Meeting and Note, saved in browser-local storage and included in validated JSON backups; newest-first display and safe text rendering. These notes are not server-synced or immutable audit evidence.
+- Enterprise ERP local preview with product/SKU records, opening balances, append-only stock receipt/issue movements, derived on-hand quantities, negative-stock prevention and validated versioned browser-local storage. This is not a production inventory or accounting system.
 - Keyboard navigation, focus-visible styling, mobile drawer handling and reduced-motion support.
 - Zero-dependency Node.js tests for navigation, CRM filtering, session utilities, interaction-note validation and dashboard summary calculations.
 
@@ -120,13 +121,17 @@ The **Smart Invoice** workspace is now available as a browser-local draft calcul
 
 See [T-25 — Smart Invoice Local Preview](docs/T25-SMART-INVOICE-LOCAL-PREVIEW.md).
 
+## Enterprise ERP — Inventory Movement Preview
+
+The ERP workspace is selectable as a **LOCAL PREVIEW**. It supports a small product list, opening quantities, stock receipts/issues and a movement history. Balances are calculated from the opening quantity plus receipts minus issues; the UI does not expose direct stock-balance editing. Data stays in this browser only. See [ERP Inventory Local Preview](docs/ERP-INVENTORY-LOCAL-PREVIEW.md) for scope and limitations.
+
 ## Run locally
 
 Open index.html in a modern browser. No build step, package installation, API key, or network service is required.
 
 ## Truthful status
 
-This is an interactive static front-end, **not a production SaaS backend**. The clock and activity feed are live only within the local browser session. CRM preview records, follow-up tasks, sales opportunities, custom segment definitions and interaction notes are browser-local and are not saved to a server or database. Dashboard counts are calculated from those same preview objects. Authentication, authorization enforcement, tenant isolation, durable storage, audit persistence, billing, integrations, server-side business metrics, production deployment and monitoring are not implemented or verified.
+This is an interactive static front-end, **not a production SaaS backend**. The clock and activity feed are live only within the local browser session. CRM preview records, follow-up tasks, sales opportunities, custom segment definitions, interaction notes and ERP inventory preview data are browser-local and are not saved to a server or database. Dashboard counts are calculated from those same preview objects. Authentication, authorization enforcement, tenant isolation, durable storage, audit persistence, billing, integrations, server-side business metrics, production deployment and monitoring are not implemented or verified.
 
 **Owner:** ABU TAHER — TRTT-VOYAGE
 

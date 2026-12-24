@@ -1,0 +1,28 @@
+# Enterprise ERP — Inventory Movement Ledger (Local Preview)
+
+**Product:** TRTT ClientFlow  
+**Owner idea:** Continue the independent CRM + ERP/EPM product direction with a usable ERP foundation.  
+**Diamond King idea:** Derive on-hand inventory from an append-only receipt/issue ledger rather than allowing direct balance edits.
+
+## Scope delivered
+
+- Product records with unique normalized SKU, name, unit and opening quantity.
+- Stock receipt and issue movements with date, quantity and optional note.
+- On-hand quantity derived from opening quantity plus receipts minus issues.
+- Validation rejects invalid quantities, duplicate IDs/SKUs, orphan movements and issues that would make stock negative.
+- Browser-local, versioned storage with fail-closed handling for malformed saved state or unavailable storage.
+- Responsive workspace integrated into the existing ClientFlow navigation.
+
+## Explicit boundaries
+
+This is a local front-end preview only. It is not a production inventory system, warehouse-management system, accounting ledger or audited stock register. It does not provide authentication, multi-user concurrency, server persistence, purchasing, sales-order allocation, batch/serial tracking, multiple warehouses, costing, tax treatment, barcode support, external APIs or synchronization. No real business/customer records should be entered.
+
+The movement history is append-only through this UI, but browser-local storage is user-editable and is not tamper-proof audit evidence. A production ERP requires a server-authoritative transaction model, authorization, concurrency control, backup/restore, audit integrity and Owner-approved architecture.
+
+## Validation
+
+- Automated tests: node --test tests/*.test.cjs (executed by the repository's pull-request workflow).
+- Manual browser/device testing: **NOT TESTED** in this change.
+- Database, authentication, deployment and production integration: **NOT IMPLEMENTED / NOT TESTED**.
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
