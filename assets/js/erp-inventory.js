@@ -87,13 +87,13 @@
   }
   function safeCsvCell(value) {
     let text = String(value ?? "");
-    if (/^[\\u0000-\\u0020]*[=+\\-@]/.test(text)) text = "'" + text;
+    if (/^[\u0000-\u0020]*[=+\-@]/.test(text)) text = "'" + text;
     return '"' + text.replace(/"/g, '""') + '"';
   }
   function csvDocument(columns, rows) {
     const header = columns.map(safeCsvCell).join(",");
     const lines = rows.map(row => columns.map(key => safeCsvCell(row[key])).join(","));
-    return "\\uFEFF" + [header, ...lines].join("\\r\\n") + "\\r\\n";
+    return "\uFEFF" + [header, ...lines].join("\r\n") + "\r\n";
   }
   function inventoryCsv(state) {
     const current = normalizeState(state);
