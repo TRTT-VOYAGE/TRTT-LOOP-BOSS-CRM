@@ -108,7 +108,7 @@ test("exports a running balance after each movement in append order and isolates
   const receipt = inventory.recordMovement(second.state, { id: "MOV-1", productId: "SKU-1", type: "receipt", quantity: 2, date: "2026-12-24", note: "" });
   const issue = inventory.recordMovement(receipt.state, { id: "MOV-2", productId: "SKU-2", type: "issue", quantity: 1, date: "2026-12-24", note: "" });
   const nextIssue = inventory.recordMovement(issue.state, { id: "MOV-3", productId: "SKU-1", type: "issue", quantity: 3, date: "2026-12-23", note: "Backdated entry, appended last" });
-  const rows = inventory.movementCsv(nextIssue.state).split("\\r\\n");
+  const rows = inventory.movementCsv(nextIssue.state).split("\r\n");
   assert.ok(rows[0].includes('"opening_quantity"'));
   assert.ok(rows[0].includes('"balance_after_movement"'));
   assert.ok(rows[1].includes('"10"') && rows[1].includes('"2"') && rows[1].includes('"12"'));
