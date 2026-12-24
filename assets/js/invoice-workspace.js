@@ -58,6 +58,7 @@
     const messages={
       "invoice-number-required":"Add an invoice number.",
       "customer-name-required":"Add the customer name.",
+      "customer-email-invalid":"Enter a valid customer email address or leave it blank.",
       "issue-date-invalid":"Choose a valid issue date.",
       "due-date-invalid":"Choose a valid due date.",
       "due-date-before-issue-date":"The due date cannot be before the issue date.",
