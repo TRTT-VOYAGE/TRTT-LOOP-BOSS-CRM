@@ -13,6 +13,7 @@ test("adds products with normalized unique SKUs and a non-negative opening balan
   const result = inventory.addProduct(inventory.emptyState(), { id: "SKU-1", sku: " widget-1 ", name: " Widget ", unit: "pcs", openingQty: "2.125" });
   assert.equal(result.ok, true); assert.equal(result.product.sku, "WIDGET-1"); assert.equal(result.product.name, "Widget");
   assert.equal(inventory.stockFor(result.state, "SKU-1"), 2.125);
+  assert.equal(result.product.reorderPoint, 0);
   const millesimal = inventory.addProduct(inventory.emptyState(), { id: "SKU-2", sku: "WIDGET-2", name: "Millimetre item", unit: "kg", openingQty: "1.001" });
   assert.equal(millesimal.ok, true); assert.equal(millesimal.product.openingQty, 1.001);
 });
@@ -21,6 +22,20 @@ test("rejects duplicate SKUs, unsupported units and invalid opening quantities",
   assert.ok(inventory.addProduct(state, { id: "SKU-2", sku: "widget-1", name: "Other", unit: "pcs", openingQty: 1 }).errors.includes("sku-duplicate"));
   assert.ok(inventory.addProduct(state, { id: "SKU-2", sku: "WIDGET-2", name: "Other", unit: "ton", openingQty: 1 }).errors.includes("unit-invalid"));
   assert.ok(inventory.addProduct(state, { id: "SKU-2", sku: "WIDGET-2", name: "Other", unit: "kg", openingQty: -1 }).errors.includes("opening-quantity-invalid"));
+  assert.ok(inventory.addProduct(state, { id: "SKU-2", sku: "WIDGET-2", name: "Other", unit: "kg", openingQty: 1, reorderPoint: -1 }).errors.includes("reorder-point-invalid"));
+});
+test("normalizes older version-1 products without a reorder point as monitoring disabled", () => {
+  const legacy = { schemaVersion: 1, products: [{ id: "SKU-1", sku: "WIDGET-1", name: "Widget", unit: "pcs", openingQty: 4 }], movements: [] };
+  const normalized = inventory.normalizeState(legacy);
+  assert.equal(normalized.products[0].reorderPoint, 0);
+  assert.equal(inventory.summarize(legacy)[0].belowReorder, false);
+});
+test("summarizes products at or below their configured reorder point", () => {
+  const added = inventory.addProduct(inventory.emptyState(), { id: "SKU-1", sku: "WIDGET-1", name: "Widget", unit: "pcs", openingQty: 5, reorderPoint: "5" });
+  assert.equal(added.ok, true);
+  assert.equal(inventory.summarize(added.state)[0].belowReorder, true);
+  const receipt = inventory.recordMovement(added.state, { id: "MOV-1", productId: "SKU-1", type: "receipt", quantity: 1, date: "2026-12-24", note: "" });
+  assert.equal(inventory.summarize(receipt.state)[0].belowReorder, false);
 });
 test("receipts increase the derived stock balance without editing the product", () => {
   const state = productState(), result = inventory.recordMovement(state, { id: "MOV-1", productId: "SKU-1", type: "receipt", quantity: "3.5", date: "2026-12-24", note: "Delivery" });
@@ -64,6 +79,8 @@ test("exports inventory balances and movement history as safe spreadsheet CSV", 
   assert.ok(inventoryCsv.startsWith("\uFEFF"));
   assert.ok(inventoryCsv.includes('"\'=HYPERLINK(""https://example.test"")"'));
   assert.ok(inventoryCsv.includes('"3.001"'));
+  assert.ok(inventoryCsv.includes('"reorder_point"'));
+  assert.ok(inventoryCsv.includes('"not_monitored"'));
   assert.ok(inventoryCsv.endsWith("\r\n"));
   const movementCsv = inventory.movementCsv(movement.state);
   assert.ok(movementCsv.includes('"receipt"'));
