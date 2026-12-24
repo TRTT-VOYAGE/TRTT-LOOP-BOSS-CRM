@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-const context = { window: {} };
+const context = { window: { CLIENTFLOW_CRM_CONSENT: { createDefaults: () => ({ emailMarketing: "unknown", smsMarketing: "unknown", updatedAt: "" }) } } };
 vm.runInNewContext(
   fs.readFileSync("assets/js/crm-workspace.js", "utf8"),
   context,
