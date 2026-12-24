@@ -14,7 +14,7 @@
     if (String(value).trim() === "") return null;
     const parsed = Number(value);
     if (!Number.isFinite(parsed) || parsed < (allowZero ? 0 : Number.EPSILON) || parsed > MAX_QUANTITY) return null;
-    if (Math.round(parsed * 1000) !== parsed * 1000) return null;
+    if (Math.abs(parsed * 1000 - Math.round(parsed * 1000)) > 1e-8) return null;
     return Number(parsed.toFixed(3));
   }
   function validDate(value) {
