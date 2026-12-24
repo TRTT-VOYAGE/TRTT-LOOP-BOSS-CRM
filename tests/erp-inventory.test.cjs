@@ -13,6 +13,8 @@ test("adds products with normalized unique SKUs and a non-negative opening balan
   const result = inventory.addProduct(inventory.emptyState(), { id: "SKU-1", sku: " widget-1 ", name: " Widget ", unit: "pcs", openingQty: "2.125" });
   assert.equal(result.ok, true); assert.equal(result.product.sku, "WIDGET-1"); assert.equal(result.product.name, "Widget");
   assert.equal(inventory.stockFor(result.state, "SKU-1"), 2.125);
+  const millesimal = inventory.addProduct(inventory.emptyState(), { id: "SKU-2", sku: "WIDGET-2", name: "Millimetre item", unit: "kg", openingQty: "1.001" });
+  assert.equal(millesimal.ok, true); assert.equal(millesimal.product.openingQty, 1.001);
 });
 test("rejects duplicate SKUs, unsupported units and invalid opening quantities", () => {
   const state = productState();
