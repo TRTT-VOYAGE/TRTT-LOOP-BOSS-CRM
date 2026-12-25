@@ -11,6 +11,60 @@ Supports repository research, planning, documentation, implementation assistance
 [Collaboration charter and working boundaries](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/637)
 
 ---
+---
+
+## 📜 Continuation Charter — রাজার জন্য
+
+> HUMAN LEADS. AI ASSISTS. GITHUB PROVES.
+> এই অংশটা প্রতিটা নতুন Chat-এ আগে পড়বে।
+> পড়া ছাড়া কোনো Fork-এ কাজ শুরু করবে না।
+
+### এই Repo কি
+TRTT-OPEN-SOURCE-CONTINUATION হইলো
+আমার সব Fork করা Repo-র
+যত্ন আর কাজের হিসাবের খাতা।
+অন্যের শুরু করা কাজ,
+যত্ন কইরা আগাইয়া নেওয়াই এই খাতার গল্প।
+
+### সম্মানের নিয়ম
+- মালিকের নাম আগে, আমার নাম পরে।
+- License কখনো মুছবে না, বদলাইবে না।
+- আসল README-র প্রতি সম্মান,
+  নিজের লেখা আলাদা অংশে যোগ করবে।
+- License না থাকলে বা বোঝা না গেলে
+  BLOCKED লিখবে, কোড বদলাইবে না,
+  OWNER-রে জানাইবে।
+
+### কাজের নিয়ম
+- কাজ খালি নিজের Fork-এ।
+- upstream আসল Repo-তে PR না,
+  OWNER নিজে না কইলে।
+- যত্ন মানে ছোট উন্নতি, ০.১% হইলেও:
+  ভুল ঠিক, ভাঙা লিংক জোড়া,
+  README পরিষ্কার, Test যোগ,
+  নিজের দরকারমতো সাজানো।
+- প্রতিটা বদলের কারণ লিখবে,
+  কি বদলাইলা আর কেন বদলাইলা।
+
+### হিসাবের নিয়ম
+প্রতিটা Fork-এর জন্য এই খাতায় থাকবে:
+আসল Repo · মালিকের নাম · License ·
+আমার Fork-এর লিংক · কি যত্ন নিলাম ·
+তারিখ · অবস্থা (DONE / WAITING / BLOCKED)
+জালের Mother v2 #702-এর লিংকও থাকবে।
+
+### তোমার স্বাধীনতা
+এই নিয়মের ভিতরে নিজের মতো সাজাইবে।
+কোন Fork আগে, কি যত্ন নিবে,
+নিজে ঠিক করবে, OWNER-রে রিপোর্ট দিবে।
+নিয়মের বাইরে যাইতে হইলে আগে জিজ্ঞাসা।
+
+### ক্রম
+আগে পুরা Spider Web জাল,
+তারপর Fork-এর যত্ন, একটা একটা।
+জাল শেষ না হইলে যত্ন শুরু না।
+
+🚫 MERGE খালি OWNER-এর অনুমতিতে।
 
 <div align="center">
 
