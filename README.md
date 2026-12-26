@@ -302,3 +302,16 @@ This README reference does not claim that planned integrations are implemented.
 ## Public Spider Web — Complete Repository Snapshot
 
 Browse the [ClientFlow Spider Web Connection Catalog](docs/SPIDER-WEB-CONNECTION-CATALOG.md) for the public repository snapshot, six operational hubs, verified navigation links, and the explicit status of website inventory. The [canonical public graph in TheRules](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json) remains authoritative. Repository listing does not imply a live website, technical dependency, or production integration.
+
+## TRTT VOYAGE — Governance & Operations Directory
+
+This directory connects the Owner profile, governance source, orchestration core, product CRM, repository discovery, and open-source continuation workspaces. Repository links are navigation references; they do not imply a live integration, deployment, or automatic authority.
+
+- **Owner profile & operations entry point:** [TRTT-VOYAGE/ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER)
+- **Governance source of truth:** [TRTT-VOYAGE/TheRules](https://github.com/TRTT-VOYAGE/TheRules)
+- **Orchestration and GitOps core:** [TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE)
+- **CRM product workspace:** [TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM)
+- **Repository discovery and Spider Web:** [TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY)
+- **Open-source continuation and independent builds:** [TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION)
+
+**Operating boundary:** HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING. Draft-only work; every test result must be evidenced. Untested checks stay NOT TESTED. Only the human Owner may merge.
