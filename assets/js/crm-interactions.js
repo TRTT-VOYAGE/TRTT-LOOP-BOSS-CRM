@@ -8,7 +8,10 @@
   return {id:eventId,customerId,type,summary,occurredAt:timestamp.toISOString()};
  }
  function forCustomer(events,customerId){
-  return (Array.isArray(events)?events:[]).filter(event=>event&&event.customerId===customerId).slice().sort((a,b)=>Date.parse(b.occurredAt)-Date.parse(a.occurredAt));
+  return (Array.isArray(events)?events:[])
+   .map(event=>event&&createEvent(event,event.occurredAt,event.id))
+   .filter(event=>event&&event.customerId===customerId)
+   .sort((a,b)=>Date.parse(b.occurredAt)-Date.parse(a.occurredAt));
  }
  function addEvent(events,input,occurredAt,id){
   const current=Array.isArray(events)?events:[],event=createEvent(input,occurredAt,id);
