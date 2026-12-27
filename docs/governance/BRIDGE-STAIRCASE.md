@@ -61,3 +61,77 @@ Documentation-only. Do not place customer records, personal data, credentials, p
 - Staircase file was read back from this branch; structure and lineage links are present. No customer data or runtime integration was accessed.
 - Runtime/API/deployment integration: NOT CLAIMED.
 - ONBOARDED status: NOT CLAIMED.
+
+
+## Owner-supplied Control & Return Loop — 2026-12-27
+
+This addendum records the Owner's diagram and the mandatory return path for this Hub. It is a documentation/process contract only; it does not claim technical integration, runtime connectivity, deployment, or onboarding.
+
+### Control and return diagram
+
+```text
+👑 HUMAN OWNER
+      |
+      v
+♾️ LOOP BOSS CORE
+      |
+  +---+---+
+  v       v
+OWNER LAW  LOOP STATE
+  +---+---+
+      v
+📒 MOTHER #682 (OPEN / DRAFT / UNMERGED)
+      |
+      v
+🕸️ SPIDER WEB — six independently progressing Hubs
+      |
+      v
+HUB BRANCH -> CHILD PR -> VALIDATION GATE
+                         |          |
+                        PASS      BLOCKED
+                         |          |
+                         |     FIX & RECHECK
+                         |          |
+                         +----<-----+
+                         v
+                    OWNER REVIEW
+                         |
+                    OWNER APPROVAL
+                         |
+                  MERGE — OWNER ONLY
+                         |
+                         v
+             RETURN: MOTHER #682 + LOOP-STATE.md
+                         |
+                         v
+                    NEXT LOOP
+```
+
+### Phase A–F mapping
+
+- **Phase A — ENTRY:** verify repository, default branch, local instructions, permissions, licence/provenance and bounded scope.
+- **Phase B — LINEAGE:** verify the Hub Bridge, direct Parent, Mother #682 and both directions of navigation.
+- **Phase C — BOUNDED WORK:** make one distinct, reviewable change on the authorized Bridge branch; no empty, duplicate or count-only work.
+- **Phase D — VALIDATION:** inspect the full diff, read back every changed file, and record exact-head checks and actual outcomes.
+- **Phase E — RECOVERY:** on failure, preserve the failure evidence, fix only the in-scope cause, and re-test the new exact head. A mandatory blocker is not bypassed.
+- **Phase F — RETURN:** append the result to Mother #682 and update CORE `LOOP-STATE.md` plus the Golden Child Appendix. The loop is not complete until these return records are verified.
+
+### Health State evidence contract
+
+| State | Required meaning and evidence |
+|---|---|
+| READY | First-Step Gate passed; repository, permission, local instructions, scope and risk evidence recorded. |
+| ACTIVE | Work or exact-head validation is underway; branch, SHA and next action recorded. |
+| BLOCKED | A mandatory licence, privacy, provenance, permission or policy gate prevents safe progress; exact blocker and resolution are named. |
+| RECOVERY | A named check failed; failure, corrective change and re-test are recorded. |
+| PASS | All applicable checks passed on the exact current head; changed-file read-back and lineage evidence are recorded. |
+
+`SKIPPED`, `NOT TESTED`, `NOT VERIFIED`, `QUEUED` and `CANCELLED` are never PASS. A successful documentation update does not prove runtime integration.
+
+### Owner authority and continuity
+
+- Mother #682 is the permanent ledger and must remain **OPEN / DRAFT / UNMERGED**.
+- Child PRs prepared in this loop remain **OPEN / DRAFT / UNMERGED** for Owner review.
+- The assistant does not merge, close, deploy, publish, dispatch workflows, or activate runtime in this loop. Merge is Owner-only.
+- A blocked Hub does not stop independent Hubs that pass their own gates.
+- The current per-Hub Health State, exact PR/head, files, checks, blocker and next action are maintained in CORE `LOOP-STATE.md` and Mother #682.
