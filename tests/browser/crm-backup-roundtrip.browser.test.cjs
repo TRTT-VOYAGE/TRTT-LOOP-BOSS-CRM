@@ -65,6 +65,7 @@ test("browser downloads a schema-v4 backup and restores its interaction into iso
   }, { key: STORAGE_KEY, snapshot: syntheticSnapshot() });
 
   await sourcePage.goto(BASE_URL, { waitUntil: "load" });
+  await sourcePage.locator("#primary-nav .nav-parent").click();
   await sourcePage.locator('#primary-nav .nav-child[data-route="crm"]').click();
   await sourcePage.locator("#crm-backup").waitFor({ state: "visible" });
 
@@ -82,6 +83,7 @@ test("browser downloads a schema-v4 backup and restores its interaction into iso
   const restoreContext = await browser.newContext();
   const restorePage = await restoreContext.newPage();
   await restorePage.goto(BASE_URL, { waitUntil: "load" });
+  await restorePage.locator("#primary-nav .nav-parent").click();
   await restorePage.locator('#primary-nav .nav-child[data-route="crm"]').click();
   await restorePage.locator("#crm-import-trigger").click();
   await restorePage.locator("#crm-import-file").setInputFiles(backupPath);
