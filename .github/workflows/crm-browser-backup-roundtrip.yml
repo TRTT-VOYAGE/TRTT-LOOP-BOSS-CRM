@@ -1,0 +1,52 @@
+name: CRM Browser Backup Round Trip
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "assets/js/crm-*.js"
+      - "tests/browser/**"
+      - ".github/workflows/crm-browser-backup-roundtrip.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crm-browser-backup-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  browser-roundtrip:
+    name: Browser download and restore round-trip
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned Playwright harness
+        run: npm install --no-save --no-package-lock playwright@1.56.1
+
+      - name: Install Chromium
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: Start local-only test server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/crm-http.log 2>&1 &
+          echo $! >/tmp/crm-http.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/index.html >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/crm-http.log
+          exit 1
+
+      - name: Run synthetic-data browser backup/restore test
+        run: node --test tests/browser/crm-backup-roundtrip.browser.test.cjs
