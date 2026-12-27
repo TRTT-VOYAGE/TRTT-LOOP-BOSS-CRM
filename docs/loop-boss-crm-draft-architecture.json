@@ -1,0 +1,73 @@
+{
+  "document_id": "TRTT-CRM-LOOP-BOSS-DRAFT-001",
+  "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+  "repository_id": 1491620746,
+  "product_name": "TRTT CLIENTFLOW / LOOP BOSS CRM",
+  "status": "DRAFT_DESIGN_RUNTIME_NOT_VERIFIED",
+  "lifecycle": {
+    "pull_requests": "DRAFT_ONLY",
+    "merge": "PROHIBITED_UNDER_OWNER_ORDER",
+    "auto_merge": false,
+    "ready_for_review": false,
+    "deployment": false,
+    "live_data": false
+  },
+  "baseline": {
+    "frontend": "STATIC_HTML_CSS_JAVASCRIPT",
+    "preview_data": "BROWSER_LOCAL",
+    "supabase_schema": "SOURCE_PRESENT",
+    "migration": "SOURCE_PRESENT_NOT_APPLIED_STATE_VERIFIED",
+    "supabase_config": "NOT_FOUND_IN_CURRENT_ROOT_TREE",
+    "auth_server": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+    "tests": {
+      "node_test_files": 24,
+      "python_test_files": 1,
+      "workflow": "Node 22; node --test tests/*.test.cjs; contents:read"
+    }
+  },
+  "hubs": [
+    {
+      "hub": "Factory / LOOP BOSS",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
+    },
+    {
+      "hub": "Governance",
+      "repository": "TRTT-VOYAGE/TheRules"
+    },
+    {
+      "hub": "CRM Product",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM"
+    },
+    {
+      "hub": "Discovery / Spider Web",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
+    },
+    {
+      "hub": "Publishing",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website"
+    },
+    {
+      "hub": "Presentation",
+      "repository": "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER"
+    }
+  ],
+  "work_packages": [
+    "CRM-D01 Baseline and test reproducibility",
+    "CRM-D02 Domain and state-machine catalogue",
+    "CRM-D03 Data and tenant contract",
+    "CRM-D04 API contract readiness",
+    "CRM-D05 Local storage and backup safety",
+    "CRM-D06 CRM accessibility and responsive UX",
+    "CRM-D07 ERP / Smart Invoice boundary",
+    "CRM-D08 Security and privacy evidence",
+    "CRM-D09 Release readiness report"
+  ],
+  "privacy": {
+    "synthetic_fixtures_only": true,
+    "customer_data_export_to_other_hubs": false,
+    "secrets_in_repository": false,
+    "production_api": false
+  },
+  "runtime_status": "NOT_VERIFIED",
+  "integration_status": "DOCUMENTED_HANDOFF_ONLY"
+}
