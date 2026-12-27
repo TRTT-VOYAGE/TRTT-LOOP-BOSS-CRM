@@ -11,7 +11,13 @@
   let tasks=seed.map(task=>({...task})),filter="Open";
   const terminal=new Set(["Done","Cancelled"]);
   const allowed={"Open":["In Progress","Cancelled"],"In Progress":["Done","Cancelled"],"Done":[],"Cancelled":[]};
-  window.CLIENTFLOW_FOLLOWUP_IS_OVERDUE=(task,today)=>!terminal.has(task.status)&&task.dueDate<today;
+  const isValidDate=value=>{
+    if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+    const [year,month,day]=value.split("-").map(Number),date=new Date(Date.UTC(year,month-1,day));
+    return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day;
+  };
+  window.CLIENTFLOW_FOLLOWUP_IS_VALID_DATE=isValidDate;
+  window.CLIENTFLOW_FOLLOWUP_IS_OVERDUE=(task,today)=>Boolean(task&&!terminal.has(task.status)&&isValidDate(task.dueDate)&&isValidDate(today)&&task.dueDate<today);
   window.CLIENTFLOW_FOLLOWUP_FILTER=(items,view,today)=>items.filter(task=>{
     if(view==="Open")return !terminal.has(task.status);
     if(view==="Overdue")return window.CLIENTFLOW_FOLLOWUP_IS_OVERDUE(task,today);
@@ -60,7 +66,7 @@
     root.querySelector("#followup-cancel").addEventListener("click",()=>dialog.close());
     form.addEventListener("submit",event=>{
       event.preventDefault();const values=new FormData(form),title=String(values.get("title")||"").trim(),owner=String(values.get("owner")||"").trim(),dueDate=String(values.get("dueDate")||"");
-      if(!title||!owner||!dueDate||!customers.some(c=>c.id===values.get("customerId")))return;
+      if(!title||!owner||!isValidDate(dueDate)||!customers.some(c=>c.id===values.get("customerId")))return;
       tasks.unshift({id:"FU-"+(2001+tasks.length),customerId:String(values.get("customerId")),title,owner,dueDate,priority:String(values.get("priority")),status:"Open"});
       form.reset();dialog.close();filter="Open";render();
     });
