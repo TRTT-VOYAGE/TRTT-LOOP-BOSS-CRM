@@ -1,3 +1,17 @@
+## 🕸️ Spider Web Hub Map — CRM HUB
+
+**Hub role:** CRM HUB.  
+**Recorded Team lanes:** T11 — CRM · T12 — Utility Hub.  
+**PNG asset path (Owner artwork pending):** `assets/brand/spider-web-hub-map.png`
+
+The PNG is not uploaded yet, so this README intentionally contains no broken image embed or placeholder URL. After the Owner adds the PNG at the exact path above, the visual will be embedded here with descriptive alt text and a full-size link.
+
+**Architecture source:** [Master Compounding Spider-Web Structure](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/docs/master-compounding-spider-web-blueprint-20261228/docs/MASTER-COMPOUNDING-SPIDER-WEB-STRUCTURE.md) · [Permanent Mother PR #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)
+
+> **Truth boundary:** this is a README artwork slot and navigation reference. It does not claim that every repository is currently connected, technically integrated, automated or live.
+
+---
+
 ## 👑 DIAMOND KING ASSISTANT — AI COLLABORATOR
 
 **DIAMOND KING ASSISTANT**
